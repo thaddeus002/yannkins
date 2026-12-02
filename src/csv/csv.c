@@ -598,7 +598,7 @@ csv_table_t *csv_select_columns(csv_table_t *table, char **searchedElts, int nbS
 
     *nbFoundElts=0;
 
-    if(table->headers==NULL) {
+    if(table==NULL || table->headers==NULL) {
         return NULL;
     }
 
@@ -669,6 +669,10 @@ int csv_write_file(char *filename, csv_table_t *table, char delimiter){
     csv_line_t *courant; /* crossing the lines */
     FILE *fo; /* file descriptor */
 
+    if(table==NULL) {
+        return(0);
+    }
+
     if(filename==NULL) {
         fo=stdout;
     } else {
@@ -678,7 +682,6 @@ int csv_write_file(char *filename, csv_table_t *table, char delimiter){
         fprintf(stderr, "Can't open file %s", filename);
         return(-1);
     }
-
 
     /* headers */
     for(j=0; j<table->nbCol; j++) {
@@ -731,6 +734,10 @@ int csv_truncate_column(csv_table_t *table, char *columnsName, int ltk){
     int i; // counter
     csv_line_t *ligne; // crossing lines
 
+    if (table == NULL || columnsName == NULL || ltk < 0) {
+        return 0;
+    }
+
     trouve = 0;
 
     for(i=0; i<table->nbCol; i++){
@@ -761,7 +768,7 @@ int csv_truncate_column(csv_table_t *table, char *columnsName, int ltk){
 
 
 /************************************************************************/
-/*                INTERNAL FUNCTIONS IMPLEMENATATION                    */
+/*                INTERNAL FUNCTIONS IMPLEMENTATION                     */
 /************************************************************************/
 
 

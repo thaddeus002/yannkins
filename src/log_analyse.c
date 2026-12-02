@@ -196,6 +196,10 @@ static char **get_authors(csv_table_t *table, int *nbAuthors, char *author_heade
     int col = -1;
     int i;
 
+    if (table == NULL) {
+        return NULL;
+    }
+
     // find column number
     for(i = 0; i<table->nbCol; i++) {
         if(!strcmp(author_header, table->headers[i])) {
@@ -250,6 +254,10 @@ static char **get_authors(csv_table_t *table, int *nbAuthors, char *author_heade
 static void free_authors(char **authors) {
 
     int i = 0;
+
+    if (authors == NULL) {
+        return;
+    }
 
     while(authors[i]!=NULL){
         free(authors[i]);

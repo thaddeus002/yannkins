@@ -51,6 +51,10 @@ void html_add_css(htmlDocument *document, char *cssFile) {
     xmlNode *stylesheet = xml_init_node(NULL, "<link>");
     xmlNode *htmlChild;
 
+    if (document==NULL) {
+        return;
+    }
+
     xml_add_attribute(stylesheet, "rel", "stylesheet");
     xml_add_attribute(stylesheet, "href", cssFile);
 
@@ -67,6 +71,10 @@ void html_add_css(htmlDocument *document, char *cssFile) {
 
 
 void html_add_data(htmlDocument *document, xmlNode *data){
+
+    if (document==NULL) {
+        return;
+    }
 
     xmlNode *htmlChild = document->children;
 
@@ -143,9 +151,12 @@ htmlTable *html_add_table_from_data(htmlDocument *document, csv_table_t *data) {
     xmlNode *tr, *td;
     csv_line_t *csvLine;
 
+    if (document == NULL || data == NULL) {
+        return NULL;
+    }
+
     nbCol = data->nbCol;
     nbLines = data->nbLig;
-
     table = html_create_table(nbCol, nbLines, data->headers);
 
     tbody = table->children;
@@ -247,6 +258,10 @@ static xmlNode *find_table_cell(htmlTable *table, int col, int line){
     xmlNode *tbody;
     xmlNode *tr, *td;
 
+    if(table==NULL) {
+        return NULL;
+    }
+
     tbody = table->children;
     while( (tbody!=NULL) && (strcmp(tbody->name,"tbody")) ) {
         tbody = tbody->next;
@@ -280,6 +295,10 @@ xmlNode *html_add_link_in_table(htmlTable *table, char *text, char *link, int co
     xmlNode *hlink;
     xmlNode *td;
 
+    if(table==NULL) {
+        return NULL;
+    }
+
     td = find_table_cell(table, col, line);
 
     if(td != NULL) {
@@ -295,6 +314,10 @@ xmlNode *html_add_link_in_table(htmlTable *table, char *text, char *link, int co
 
 xmlNode *html_add_link_in_node(xmlNode *node, char *text, char *link){
     xmlNode *hlink;
+
+    if(node==NULL) {
+        return NULL;
+    }
 
     hlink = xml_init_node(NULL, "<a>");
     xml_add_attribute(hlink, "href", link);
