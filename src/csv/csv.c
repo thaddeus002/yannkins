@@ -734,7 +734,7 @@ int csv_truncate_column(csv_table_t *table, char *columnsName, int ltk){
     int i; // counter
     csv_line_t *ligne; // crossing lines
 
-    if (table == NULL || columnsName == NULL || ltk < 0) {
+    if (table == NULL || columnsName == NULL || ltk < 0) {
         return 0;
     }
 
